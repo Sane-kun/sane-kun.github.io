@@ -37,6 +37,7 @@
   --display: Optima, Candara, "Palatino Linotype", Georgia, serif;
   --bar-height: 64px;
   --column-gap: 26px;
+  --section-padding-inline: 32px;
   --top-gap: 30px;
 }
 * { box-sizing: border-box; }
@@ -126,9 +127,13 @@ h1, h2, .wordmark { font-family: var(--display); font-weight: 700; }
   padding-block: var(--top-gap) 20px;
 }
 .site-footer {
-  padding: 0 16px 24px;
+  padding-block: 0 24px;
   font-size: 14px;
-  text-align: center;
+}
+.site-footer p {
+  grid-column: -2 / -1;
+  /* Match the text inset, including the section card's border. */
+  padding-inline-start: calc(var(--section-padding-inline) + 1px);
 }
 .card {
   min-width: 0;
@@ -235,7 +240,7 @@ h1, h2, .wordmark { font-family: var(--display); font-weight: 700; }
 }
 
 .sections { min-width: 0; display: grid; gap: 19px; }
-.section-card { padding: 28px 32px 30px; }
+.section-card { padding: 28px var(--section-padding-inline) 30px; }
 .section-card:focus { outline: none; }
 .section-card:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 .section-card h2 {
@@ -280,13 +285,13 @@ p + .more { margin-top: 9px; }
 }
 @media (max-width: 1040px) {
   .wrap { width: calc(100% - 44px); }
-  :root { --column-gap: 19px; --top-gap: 23px; }
-  .section-card { padding: 25px; }
+  :root { --column-gap: 19px; --section-padding-inline: 25px; --top-gap: 23px; }
+  .section-card { padding-block: 25px; }
   .nav-row { gap: 25px; }
   .nav-links { gap: 17px; }
 }
 @media (max-width: 850px) {
-  :root { --bar-height: 55px; --top-gap: 17px; }
+  :root { --bar-height: 55px; --section-padding-inline: 24px; --top-gap: 17px; }
   .wrap { width: calc(100% - 32px); }
   .nav-row { flex-wrap: wrap; justify-content: space-between; gap: 0 15px; }
   .wordmark { display: flex; align-items: center; min-height: var(--bar-height); font-size: 23px; }
@@ -322,7 +327,7 @@ p + .more { margin-top: 9px; }
   .menu-ready .nav-toggle[aria-expanded="false"] + nav { display: none; }
   .profile h1 { font-size: 25px; }
   .sections { gap: 16px; }
-  .section-card { padding: 24px; }
+  .section-card { padding-block: 24px; }
   .section-card h2 { font-size: 27px; }
 }
 @media (max-width: 740px) {
@@ -345,8 +350,9 @@ p + .more { margin-top: 9px; }
   .profile-links a { width: 36px; height: 36px; }
 }
 @media (max-width: 580px) {
+  :root { --section-padding-inline: 20px; }
   .dated-line, .award-list li { grid-template-columns: 1fr; row-gap: 2px; }
   .dates { text-align: left; }
-  .section-card { padding: 22px 20px; }
+  .section-card { padding-block: 22px; }
   .section-card h2 { margin-bottom: 14px; }
 }
