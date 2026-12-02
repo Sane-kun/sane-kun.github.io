@@ -250,6 +250,19 @@ h1, h2, .wordmark { font-family: var(--display); font-weight: 700; }
   letter-spacing: -.026em;
 }
 .section-card p a { text-decoration-thickness: 1px; }
+.news-row {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: baseline;
+}
+.news-row time {
+  display: inline-grid;
+  grid-template-columns: 3.2ch max-content;
+  column-gap: 4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .research-figure { margin: 18px 0 0; }
 .research-figure a { display: block; cursor: zoom-in; }
 .research-figure img { display: block; width: 100%; height: auto; }
