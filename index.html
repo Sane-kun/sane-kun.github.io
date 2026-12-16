@@ -8,7 +8,7 @@
   <title>Liu Rongxi | Peking University</title>
   <link rel="icon" href="data:,">
   <link rel="preload" href="assets/fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script src="navigation.js" defer></script>
 </head>
 <body>
@@ -104,11 +104,17 @@
 
       <section class="card section-card" id="news" aria-labelledby="news-heading" tabindex="-1">
         <h2 id="news-heading">News</h2>
-        <p class="news-row">
+        <div class="news-row">
           <strong><time datetime="2026-12"><span>Dec</span> <span>2026</span></time></strong>
           <span aria-hidden="true">·</span>
-          <span>I completed a <a class="prose-link" href="https://sane-kun.github.io/bbb_permeability_prediction/">course project</a> for Fundamentals of Python Programming for Health Data Science.</span>
-        </p>
+          <details class="course-projects">
+            <summary>I completed several <span>course projects</span> related to AI and its applications in medicine this semester.</summary>
+            <ul>
+              <li><a class="prose-link" href="https://sane-kun.github.io/bbb_permeability_prediction/" target="_blank" rel="noopener">Fundamentals of Python Programming for Health Data Science</a></li>
+              <li><a class="prose-link" href="courses/ai-protein-review.pdf" target="_blank" rel="noopener" type="application/pdf">Advanced Medical Artificial Intelligence</a></li>
+            </ul>
+          </details>
+        </div>
         <p class="news-row">
           <strong><time datetime="2026-06"><span>Jun</span> <span>2026</span></time></strong>
           <span aria-hidden="true">·</span>
@@ -124,7 +130,7 @@
     </main>
   </div>
   <footer class="wrap layout site-footer" id="last-update">
-    <p>Last update: <time datetime="2026-12-03">2026/12/03</time></p>
+    <p>Last update: <time datetime="2026-12-16">2026/12/16</time></p>
   </footer>
 </body>
 </html>
