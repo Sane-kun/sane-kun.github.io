@@ -291,7 +291,15 @@ h1, h2, .wordmark { font-family: var(--display); font-weight: 700; }
   margin: 5px 0 7px;
   padding-left: 1.3em;
 }
-.course-projects li::marker { color: var(--muted); font-size: .75em; }
+.course-projects li { position: relative; list-style: none; }
+.course-projects li::before {
+  content: "·";
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 0;
+  color: var(--ink);
+  font: inherit;
+}
 .course-projects li + li { margin-top: 3px; }
 .course-end { white-space: nowrap; }
 .course-end a {
