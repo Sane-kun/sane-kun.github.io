@@ -281,18 +281,23 @@ h1, h2, .wordmark { font-family: var(--display); font-weight: 700; }
   display: inline-block;
   width: .34em;
   height: .34em;
-  margin: 0 .25em .13em .34em;
+  margin: 0 .16em .13em .1em;
   border: solid currentColor;
   border-width: 1.5px 1.5px 0 0;
   transform: rotate(45deg);
 }
-.course-projects[open] summary span::after { transform: translateY(-.08em) rotate(135deg); }
+.course-projects[open] summary span::after { transform: translate(.09em, -.08em) rotate(135deg); }
 .course-projects ul {
   margin: 5px 0 7px;
   padding-left: 1.3em;
 }
 .course-projects li::marker { color: var(--muted); font-size: .75em; }
 .course-projects li + li { margin-top: 3px; }
+.course-end { white-space: nowrap; }
+.course-end a {
+  margin-inline-start: 8px;
+  font-size: 15px;
+}
 @media (prefers-reduced-motion: no-preference) {
   .course-projects summary span::after { transition: transform .16s ease; }
   .course-projects[open] ul { animation: reveal-projects .16s ease-out; }
